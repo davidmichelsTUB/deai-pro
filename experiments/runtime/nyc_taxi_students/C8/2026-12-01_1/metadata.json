@@ -1,0 +1,23 @@
+{
+  "trajectory": "nyc_taxi_students",
+  "group": "C8",
+  "workload": "sample_60k",
+  "read_rows": 300000,
+  "sample_fraction": 0.2,
+  "sample_random_state": 42,
+  "rows_before_cleaning_expected": 60000,
+  "sampling_method": "random sample from first 300000 CSV rows",
+  "cv_folds": 5,
+  "cpu_policy_enabled": true,
+  "cpu_budget_requested": 8,
+  "cpu_budget_effective": 8,
+  "unsupported_operations": [
+    {
+      "model": "TableVectorizer",
+      "operation": "fit_transform",
+      "event_count": 50
+    }
+  ],
+  "configuration_source": "sampling manually recorded from invocation; CPU budget verified from summary",
+  "command": "TAXI_READ_ROWS=300000 TAXI_SAMPLE_FRACTION=0.2 uv run python scripts/run_trajectory_optimized.py nyc_taxi_students --cpu-budget 8"
+}

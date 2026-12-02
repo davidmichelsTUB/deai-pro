@@ -1,0 +1,111 @@
+{
+  "scope": "Four-group runtime experiment; NYC Taxi sampled runs only",
+  "spaceship_A_aggregation": "arithmetic mean of two runs",
+  "files": [
+    {
+      "source": "trajectories/spaceship_titanic_students/baselines/2026-11-29_1/summary.json",
+      "copy": "spaceship_titanic_students/A/2026-11-29_1/summary.json",
+      "sha256": "81f9c2f90fa729e7708e7d376f9c81dd7dac076ea9cc137d0423789688ef95ef"
+    },
+    {
+      "source": "trajectories/spaceship_titanic_students/baselines/2026-11-29_2/summary.json",
+      "copy": "spaceship_titanic_students/A/2026-11-29_2/summary.json",
+      "sha256": "0ae752e1262541f09625306e96b46378a1e626150712a5418ac2a4d4bf521f8c"
+    },
+    {
+      "source": "trajectories/spaceship_titanic_students/ablations/session/2026-11-29_1/summary.json",
+      "copy": "spaceship_titanic_students/B/2026-11-29_1/summary.json",
+      "sha256": "fd159c61f7bb9429925f3cec00594af626e7e8424eb31d430a8be59cc36925ca"
+    },
+    {
+      "source": "trajectories/spaceship_titanic_students/ablations/session+cpu4/2026-12-01_1/summary.json",
+      "copy": "spaceship_titanic_students/C4/2026-12-01_1/summary.json",
+      "sha256": "0e895de6e9e05cadf127de5b5c14565425448e9f26ab476b6e3357065f794dc3"
+    },
+    {
+      "source": "trajectories/spaceship_titanic_students/ablations/session+cpu8/2026-12-01_1/summary.json",
+      "copy": "spaceship_titanic_students/C8/2026-12-01_1/summary.json",
+      "sha256": "abad4f4a393340e2e5860ac083ef948f9ff170dcb86c3a670b9c128dbca40965"
+    },
+    {
+      "source": "trajectories/nyc_housing_students/baselines/2026-11-14_1/summary.json",
+      "copy": "nyc_housing_students/A/2026-11-14_1/summary.json",
+      "sha256": "9388705540ee9192afaeefa0316ec2afec2d64153efafa3e6104ff48037b7b01"
+    },
+    {
+      "source": "trajectories/nyc_housing_students/ablations/session/2026-12-01_1/summary.json",
+      "copy": "nyc_housing_students/B/2026-12-01_1/summary.json",
+      "sha256": "73a73e61370e4801a1d7d38f538f1028a03be81c47650d89d582116fa3b009a9"
+    },
+    {
+      "source": "trajectories/nyc_housing_students/ablations/session+cpu4/2026-12-01_1/summary.json",
+      "copy": "nyc_housing_students/C4/2026-12-01_1/summary.json",
+      "sha256": "34df7fbcb9500635c7e7cacfd7975a237a3f6621e4e2fe6690d22cdbf6451bb1"
+    },
+    {
+      "source": "trajectories/nyc_housing_students/ablations/session+cpu8/2026-12-01_1/summary.json",
+      "copy": "nyc_housing_students/C8/2026-12-01_1/summary.json",
+      "sha256": "0d53175e10091688e2aaa729074e970de9b803c7a8f85fffa8c0cda15b670b61"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/baselines/2026-12-01_1/summary.json",
+      "copy": "nyc_taxi_students/A/2026-12-01_1/summary.json",
+      "sha256": "ab63dbd28ad55f8e73c285b7924b53c00162565d97ac4efe78f34ce4db7b8544"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/baselines/2026-12-01_1/metadata.json",
+      "copy": "nyc_taxi_students/A/2026-12-01_1/metadata.json",
+      "sha256": "a1ce776e790b63e47522a3caefc7a0fdfcf66f6709e9df2bdb4fb7c2baa1bcd6"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session/2026-12-01_1/summary.json",
+      "copy": "nyc_taxi_students/B/2026-12-01_1/summary.json",
+      "sha256": "6348f523abad0dfed250b7e76871a17d6d7a1a70b6cc4aefc4ae1c3660da540a"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session/2026-12-01_1/metadata.json",
+      "copy": "nyc_taxi_students/B/2026-12-01_1/metadata.json",
+      "sha256": "7df44166e9b5876124557b137c3dd4f6b44d520c22a13455124a0a35eeee0fa2"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session+cpu4/2026-12-01_1/summary.json",
+      "copy": "nyc_taxi_students/C4/2026-12-01_1/summary.json",
+      "sha256": "63c9194744b93f24749621a0e92d35dd3a9439a29a33b857be8edf35e854aea4"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session+cpu4/2026-12-01_1/metadata.json",
+      "copy": "nyc_taxi_students/C4/2026-12-01_1/metadata.json",
+      "sha256": "0a49db7d7ab0cf560769c4843d3e938e5a0352a0a5e5879850c8f7f136d17881"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session+cpu8/2026-12-01_1/summary.json",
+      "copy": "nyc_taxi_students/C8/2026-12-01_1/summary.json",
+      "sha256": "45122fa3d4f3206e7a77894a03983e313fe95147e0874d49589ccbdac19dbc6a"
+    },
+    {
+      "source": "trajectories/nyc_taxi_students/ablations/session+cpu8/2026-12-01_1/metadata.json",
+      "copy": "nyc_taxi_students/C8/2026-12-01_1/metadata.json",
+      "sha256": "4f8b5d4670c3a3ca2f1d98d78171cce076691891219dcdf696988c33c5b1c390"
+    },
+    {
+      "source": "trajectories/house_price_students/baselines/2026-12-01_1/summary.json",
+      "copy": "house_price_students/A/2026-12-01_1/summary.json",
+      "sha256": "45ef0cc3514d4c68b6615e9d71e647081b9d5a984057cbbf6a1d28c31ed868e9"
+    },
+    {
+      "source": "trajectories/house_price_students/ablations/session/2026-12-01_1/summary.json",
+      "copy": "house_price_students/B/2026-12-01_1/summary.json",
+      "sha256": "1bce12498792e462d1672fdef1fd40b73aede5ae96ee4e4f93729a11579e6edd"
+    },
+    {
+      "source": "trajectories/house_price_students/ablations/session+cpu4/2026-12-01_1/summary.json",
+      "copy": "house_price_students/C4/2026-12-01_1/summary.json",
+      "sha256": "da995d29dbb503d6ba66fae92fb8811f6d8cf1b8e9ca6d3ff63cf511874debc0"
+    },
+    {
+      "source": "trajectories/house_price_students/ablations/session+cpu8/2026-12-01_1/summary.json",
+      "copy": "house_price_students/C8/2026-12-01_1/summary.json",
+      "sha256": "e7d950c221fc2f7f5ac2fab641337aaf08da28517814f72f94e5cf9cfdf8269f"
+    }
+  ]
+}

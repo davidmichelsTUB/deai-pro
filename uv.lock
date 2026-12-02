@@ -293,12 +293,14 @@ source = { virtual = "." }
 dependencies = [
     { name = "catboost" },
     { name = "fsspec" },
+    { name = "joblib" },
     { name = "lightgbm" },
     { name = "pandas" },
     { name = "pyarrow" },
     { name = "scalene" },
     { name = "scikit-learn" },
     { name = "skrub" },
+    { name = "threadpoolctl" },
     { name = "xgboost" },
 ]
 
@@ -306,12 +308,14 @@ dependencies = [
 requires-dist = [
     { name = "catboost", specifier = ">=1.2.10" },
     { name = "fsspec", specifier = ">=2026.9.0" },
+    { name = "joblib", specifier = ">=1.5.0" },
     { name = "lightgbm", specifier = ">=4.7.0" },
     { name = "pandas", specifier = ">=3.1.0" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "scalene", specifier = ">=2.4.0" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "skrub", specifier = ">=0.11.0,<0.12" },
+    { name = "threadpoolctl", specifier = ">=3.6.0" },
     { name = "xgboost", specifier = ">=3.4.1" },
 ]
 

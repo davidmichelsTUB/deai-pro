@@ -1,0 +1,482 @@
+[
+  {
+    "pipeline_id": "pipeline_9_1",
+    "score": 0.6131019785601632,
+    "seconds": 18.183142084628344,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "pipeline_id": "pipeline_8_1",
+    "score": 0.6130768166041543,
+    "seconds": 16.969112833030522,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "pipeline_id": "pipeline_7_1",
+    "score": 0.6130642853126267,
+    "seconds": 13.153056832961738,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "pipeline_id": "pipeline_18_1",
+    "score": 0.6126066078671011,
+    "seconds": 23.97119629289955,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "pipeline_id": "pipeline_17_1",
+    "score": 0.6123542845353743,
+    "seconds": 30.466906333342195,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "pipeline_id": "pipeline_6_1",
+    "score": 0.6123453723047478,
+    "seconds": 12.23475758265704,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "pipeline_id": "pipeline_14_1",
+    "score": 0.6122025978632674,
+    "seconds": 25.013612207956612,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "pipeline_id": "pipeline_5_1",
+    "score": 0.6121458938968577,
+    "seconds": 12.738816250115633,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "pipeline_id": "pipeline_13_1",
+    "score": 0.6120594811905623,
+    "seconds": 25.07704870775342,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "pipeline_id": "pipeline_16_1",
+    "score": 0.6120024347843408,
+    "seconds": 30.08002333343029,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 10
+  },
+  {
+    "pipeline_id": "pipeline_20_1",
+    "score": 0.6115590115838132,
+    "seconds": 32.72182299941778,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 11
+  },
+  {
+    "pipeline_id": "pipeline_15_1",
+    "score": 0.6114801336076515,
+    "seconds": 25.46447508316487,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 12
+  },
+  {
+    "pipeline_id": "pipeline_19_1",
+    "score": 0.6113387209267016,
+    "seconds": 32.0549528747797,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 13
+  },
+  {
+    "pipeline_id": "pipeline_12_1",
+    "score": 0.6113164488743817,
+    "seconds": 24.51159774977714,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 14
+  },
+  {
+    "pipeline_id": "pipeline_11_1",
+    "score": 0.610975690162955,
+    "seconds": 18.693948041647673,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 15
+  },
+  {
+    "pipeline_id": "pipeline_10_1",
+    "score": 0.6099984296802957,
+    "seconds": 18.607626332901418,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 16
+  },
+  {
+    "pipeline_id": "pipeline_4_1",
+    "score": 0.606552346290311,
+    "seconds": 4.353790000081062,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 17
+  },
+  {
+    "pipeline_id": "pipeline_2_1",
+    "score": 0.6064273387309174,
+    "seconds": 2.822371708229184,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 18
+  },
+  {
+    "pipeline_id": "pipeline_3_1",
+    "score": 0.6063134112077472,
+    "seconds": 2.8909422075375915,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 19
+  },
+  {
+    "pipeline_id": "pipeline_1_1",
+    "score": 0.5888538178480767,
+    "seconds": 3.1860074577853084,
+    "cpu_policy": [
+      {
+        "model": "LGBMClassifier",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "LGBMClassifier",
+        "operation": "predict_proba",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 20
+  }
+]

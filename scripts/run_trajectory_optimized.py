@@ -2,12 +2,14 @@
 
     uv run python scripts/run_trajectory_optimized.py <trajectory> [rule ...]
     uv run python scripts/run_trajectory_optimized.py spaceship_titanic_students unwrap_main
+    uv run python scripts/run_trajectory_optimized.py nyc_taxi_students --cpu-budget 4 --pipeline pipeline_7_1
 
-The rules are listed in STAGES in optimizer/optimizer.py. Without any rule, the pipelines only run in the session.
+The rules are listed in STAGES in optimizer/optimizer.py. Without rules or a CPU budget, the pipelines only run in the session.
 The results are saved to trajectories/<trajectory>/ablations/<config>/<date>_<n>/summary.json. The name of the
 config is "session" plus the rules that ran, joined with a plus sign, for example session+unwrap_main
 """
 
+import argparse
 import json
 import os
 import sys
@@ -25,26 +27,39 @@ from optimizer.session import Session
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(f"usage: uv run python scripts/{Path(__file__).name} <trajectory> [rule ...]")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("trajectory")
+    parser.add_argument("rules", nargs="*")
+    parser.add_argument("--cpu-budget", type=int, help="CPU budget per sequential pipeline")
+    parser.add_argument("--pipeline", action="append", help="Run only this pipeline stem (repeatable)")
+    args = parser.parse_intermixed_args()
+    if args.cpu_budget is not None and args.cpu_budget < 1:
+        parser.error("--cpu-budget must be positive")
+    # Runtime configuration replaces the static n_jobs=-1 rule when a budget is supplied.
+    rules = [r for r in args.rules if r != "n_jobs" or args.cpu_budget is None]
     try:
-        optimizer = CodeOptimizer(sys.argv[2:])
+        optimizer = CodeOptimizer(rules)
     except ValueError as error:
-        sys.exit(str(error))
-    session = Session()
-    candidate = ROOT / "trajectories" / sys.argv[1]
-    folder = (candidate if (candidate / "trajectory.json").is_file() else Path(sys.argv[1])).resolve()
+        parser.error(str(error))
+    session = Session(cpu_budget=args.cpu_budget)
+    candidate = ROOT / "trajectories" / args.trajectory
+    folder = (candidate if (candidate / "trajectory.json").is_file() else Path(args.trajectory)).resolve()
     if not (folder / "trajectory.json").is_file():
-        sys.exit(f"no trajectory.json for {sys.argv[1]!r} (looked in {candidate} and {folder})")
+        sys.exit(f"no trajectory.json for {args.trajectory!r} (looked in {candidate} and {folder})")
     # Pipelines read ./input/ relative to their competition folder.
     os.chdir(folder)  # move to trajectory folder
     manifest = json.loads((folder / "trajectory.json").read_text())
+    available = {Path(p["file"]).stem for step in manifest["steps"] for p in step["pipelines"]}
+    if args.pipeline and set(args.pipeline) - available:
+        parser.error(f"Unknown pipelines: {sorted(set(args.pipeline) - available)}")
     maximize = manifest["evaluation"]["maximize"]
     results = []
     for step in manifest["steps"]:
         print(f"Step {step['step']}: {step['name']}", flush=True)
         for candidate in step["pipelines"]:
             pipeline_id = Path(candidate["file"]).stem
+            if args.pipeline and pipeline_id not in args.pipeline:
+                continue
             score = None
             path = folder / candidate["file"]
             tree = optimizer(path.read_text(encoding="utf-8"))
@@ -62,6 +77,7 @@ def main():
                     "pipeline_id": pipeline_id,
                     "score": score,
                     "seconds": perf_counter() - started,
+                    **({"cpu_policy": list(session.cpu_policy.events)} if session.cpu_policy else {}),
                 }
             )
     # Stable display order for ties; equal scores still share rank.
@@ -80,12 +96,20 @@ def main():
         print(f"{rank:2d}  {result['pipeline_id']}  {result['score']:.6f}")
     # every run uses the session, plus the rules that ran, e.g. session+vectorize
     names = ["session"] + [rule.__name__ for rule in optimizer.rules]
+    if session.cpu_policy:
+        names.append(f"cpu{session.cpu_policy.budget}")
     config_dir = folder / "ablations" / "+".join(names)
     # next free folder, e.g. ablations/session+vectorize/2026-11-26_1
     day = date.today().isoformat()
-    runs_today = len(list(config_dir.glob(f"{day}_*")))
-    output_dir = config_dir / f"{day}_{runs_today + 1}"
-    output_dir.mkdir(parents=True)
+    config_dir.mkdir(parents=True, exist_ok=True)
+    index = 1
+    while True:
+        output_dir = config_dir / f"{day}_{index}"
+        try:
+            output_dir.mkdir()
+            break
+        except FileExistsError:
+            index += 1
     (output_dir / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
 
 

@@ -1,0 +1,890 @@
+[
+  {
+    "pipeline_id": "pipeline_10_1",
+    "score": 0.20546335709552482,
+    "seconds": 24.53340270742774,
+    "cpu_policy": [
+      {
+        "model": "MacroRegionalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 1
+  },
+  {
+    "pipeline_id": "pipeline_9_1",
+    "score": 0.205689180529626,
+    "seconds": 22.956508082337677,
+    "cpu_policy": [
+      {
+        "model": "TriLevelHierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 2
+  },
+  {
+    "pipeline_id": "pipeline_11_1",
+    "score": 0.2058923167131044,
+    "seconds": 21.164911542087793,
+    "cpu_policy": [
+      {
+        "model": "MacroRegionalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 3
+  },
+  {
+    "pipeline_id": "pipeline_8_1",
+    "score": 0.21263990440988761,
+    "seconds": 22.048311750404537,
+    "cpu_policy": [
+      {
+        "model": "BivariateHierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 4
+  },
+  {
+    "pipeline_id": "pipeline_7_1",
+    "score": 0.21496379327221618,
+    "seconds": 21.919524834491313,
+    "cpu_policy": [
+      {
+        "model": "MacroRegionalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "fit",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "XGBRegressor",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 5
+  },
+  {
+    "pipeline_id": "pipeline_5_3",
+    "score": 0.2160819887975329,
+    "seconds": 12.356453582644463,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 6
+  },
+  {
+    "pipeline_id": "pipeline_6_2",
+    "score": 0.21608649842403146,
+    "seconds": 24.140625207684934,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "fit",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 7
+  },
+  {
+    "pipeline_id": "pipeline_4_1",
+    "score": 0.21628491875789632,
+    "seconds": 14.757202750071883,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 8
+  },
+  {
+    "pipeline_id": "pipeline_6_1",
+    "score": 0.2164252065279122,
+    "seconds": 23.954926333390176,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "fit",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 9
+  },
+  {
+    "pipeline_id": "pipeline_6_3",
+    "score": 0.21654943632641235,
+    "seconds": 24.883709999732673,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "fit",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "CatBoostRegressor",
+        "operation": "predict",
+        "layer": "native (training setting retained)",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 10
+  },
+  {
+    "pipeline_id": "pipeline_5_2",
+    "score": 0.21702377452549063,
+    "seconds": 17.152993416413665,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 11
+  },
+  {
+    "pipeline_id": "pipeline_5_1",
+    "score": 0.2170994281296502,
+    "seconds": 15.07195645943284,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 12
+  },
+  {
+    "pipeline_id": "pipeline_3_3",
+    "score": 0.2194526046514511,
+    "seconds": 11.627046874724329,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 13
+  },
+  {
+    "pipeline_id": "pipeline_3_1",
+    "score": 0.22012652456760406,
+    "seconds": 10.979782584123313,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 14
+  },
+  {
+    "pipeline_id": "pipeline_3_2",
+    "score": 0.22022221982479095,
+    "seconds": 14.320469290949404,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 15
+  },
+  {
+    "pipeline_id": "pipeline_1_3",
+    "score": 0.22068865597248077,
+    "seconds": 12.741211250424385,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 16
+  },
+  {
+    "pipeline_id": "pipeline_1_1",
+    "score": 0.22076891362667084,
+    "seconds": 13.325516125187278,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 17
+  },
+  {
+    "pipeline_id": "pipeline_2_1",
+    "score": 0.22182220220565796,
+    "seconds": 10.490160125307739,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 18
+  },
+  {
+    "pipeline_id": "pipeline_1_2",
+    "score": 0.22270137071609497,
+    "seconds": 9.449687625281513,
+    "cpu_policy": [
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "HierarchicalTrendModel",
+        "operation": "fit",
+        "layer": "unsupported",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": null
+      },
+      {
+        "model": "lightgbm",
+        "operation": "train",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      },
+      {
+        "model": "Booster",
+        "operation": "predict",
+        "layer": "native",
+        "requested": 4,
+        "budget": 4,
+        "native_threads": 4
+      }
+    ],
+    "rank": 19
+  }
+]
