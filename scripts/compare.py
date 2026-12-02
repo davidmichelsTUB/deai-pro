@@ -2,7 +2,7 @@
 
     uv run python scripts/compare.py <run> <run> [<run> ...] [--plot] [--show] [--total]
 
-A run is a summary.json or a folder that contains one. The first run is the reference that every other
+A run is a summary.json, a folder that contains one, or a folder of dated runs (the newest is used).The first run is the reference that every other
 run is compared with. Add more runs after the second to compare them too.
 
 --plot writes the runtimes and speedups to <trajectory>/plots/, --show also opens the plot in a window.
@@ -31,9 +31,14 @@ SURFACE, TEXT_PRIMARY, TEXT_SECONDARY, GRID = "white", "#0b0b0b", "#52514e", "#e
 
 
 def summary_file(run):
-    """Return the summary.json of a run, which is either that file or a folder that contains it"""
+    """Return the summary.json of a run, which is either that file, a folder that contains it, or a
+    folder of dated runs (then the newest of them)"""
     run = Path(run)
     file = run if run.is_file() else run / "summary.json"
+    if not file.is_file() and run.is_dir():
+        nested = sorted(run.glob("*/summary.json"), key=lambda f: f.stat().st_mtime)
+        if nested:
+            file = nested[-1]
     if not file.is_file():
         sys.exit(f"no summary.json at {file} (has that run been done yet?)")
     return file.resolve()

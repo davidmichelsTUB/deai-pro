@@ -3,6 +3,7 @@
     uv run python scripts/run_trajectory_optimized.py <trajectory> [rule ...]
     uv run python scripts/run_trajectory_optimized.py spaceship_titanic_students unwrap_main
     uv run python scripts/run_trajectory_optimized.py nyc_taxi_students --cpu-budget 4 --pipeline pipeline_7_1
+    uv run python scripts/run_trajectory_optimized.py spaceship_titanic_students pandas --partitions 4
 
 The rules are listed in STAGES in optimizer/optimizer.py. Without rules or a CPU budget, the pipelines only run in the session.
 The results are saved to trajectories/<trajectory>/ablations/<config>/<date>_<n>/summary.json. The name of the
@@ -31,10 +32,14 @@ def main():
     parser.add_argument("trajectory")
     parser.add_argument("rules", nargs="*")
     parser.add_argument("--cpu-budget", type=int, help="CPU budget per sequential pipeline")
+    parser.add_argument("--partitions", type=int,
+                        help="Modin partitions per axis for the pandas rule (default: Modin's, one per CPU core)")
     parser.add_argument("--pipeline", action="append", help="Run only this pipeline stem (repeatable)")
     args = parser.parse_intermixed_args()
     if args.cpu_budget is not None and args.cpu_budget < 1:
         parser.error("--cpu-budget must be positive")
+    if args.partitions is not None and (args.partitions < 1 or "pandas" not in args.rules):
+        parser.error("--partitions must be positive and needs the pandas rule")
     # Runtime configuration replaces the static n_jobs=-1 rule when a budget is supplied.
     rules = [r for r in args.rules if r != "n_jobs" or args.cpu_budget is None]
     try:
@@ -48,6 +53,15 @@ def main():
         sys.exit(f"no trajectory.json for {args.trajectory!r} (looked in {candidate} and {folder})")
     # Pipelines read ./input/ relative to their competition folder.
     os.chdir(folder)  # move to trajectory folder
+    if "pandas" in rules:
+        # Start Ray before the timing: its setup is a constant cost that larger pipelines make up for.
+        # Ray's workers run in this folder with this Python, not in a copy of the project that "uv run" would make
+        os.environ["RAY_ENABLE_UV_RUN_RUNTIME_ENV"] = "0"
+        os.environ["MODIN_METRICS_MODE"] = "disable"  # Modin otherwise logs a metric for every internal call
+        if args.partitions is not None:
+            os.environ["MODIN_NPARTITIONS"] = str(args.partitions)
+        import modin.pandas
+        modin.pandas.DataFrame({"warm_up": [0]}).sum()
     manifest = json.loads((folder / "trajectory.json").read_text())
     available = {Path(p["file"]).stem for step in manifest["steps"] for p in step["pipelines"]}
     if args.pipeline and set(args.pipeline) - available:
@@ -98,6 +112,8 @@ def main():
     names = ["session"] + [rule.__name__ for rule in optimizer.rules]
     if session.cpu_policy:
         names.append(f"cpu{session.cpu_policy.budget}")
+    if args.partitions is not None:
+        names.append(f"partitions{args.partitions}")
     config_dir = folder / "ablations" / "+".join(names)
     # next free folder, e.g. ablations/session+vectorize/2026-11-26_1
     day = date.today().isoformat()
