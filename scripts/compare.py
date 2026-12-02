@@ -2,8 +2,8 @@
 
     uv run python scripts/compare.py <run> <run> [<run> ...] [--plot] [--show] [--total]
 
-A run is a summary.json, a folder that contains one, or a folder of dated runs (the newest is used).The first run is the reference that every other
-run is compared with. Add more runs after the second to compare them too.
+A run is a summary.json, a folder that contains one, or a folder of dated runs (the newest is used). The first run
+is the reference that every other run is compared with. Add more runs after the second to compare them too.
 
 --plot writes the runtimes and speedups to <trajectory>/plots/, --show also opens the plot in a window.
 --total plots one bar per run with the summed runtime of all its pipelines instead of one bar per pipeline.

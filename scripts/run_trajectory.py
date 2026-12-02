@@ -1,7 +1,8 @@
 """Simple sequential reference runner; scheduling optimizations are the exercise.
 
-Usage (from the project root):
-    python scripts/run_trajectory.py <trajectory>, e.g. spaceship_titanic_students
+Usage:
+    run <trajectory>, e.g. run spaceship_titanic_students
+    (or, from the project root: python scripts/run_trajectory.py <trajectory>)
 
 <trajectory> is a folder name in trajectories/ or a path to a trajectory folder.
 """
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     if len(sys.argv) != 2:
-        sys.exit(f"usage: python {Path(__file__).name} <trajectory>")
+        sys.exit(f"usage: {Path(sys.argv[0]).name} <trajectory>")
     candidate = ROOT / "trajectories" / sys.argv[1]
     folder = (candidate if (candidate / "trajectory.json").is_file() else Path(sys.argv[1])).resolve()
     if not (folder / "trajectory.json").is_file():

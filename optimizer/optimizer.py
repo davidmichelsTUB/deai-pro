@@ -4,12 +4,14 @@ from optimizer.backend.pandas import pandas
 from optimizer.backend.xgboost_cuda import xgboost_cuda
 from optimizer.normalize.unwrap_main import unwrap_main
 from optimizer.optimize.n_jobs import n_jobs
+from optimizer.prefix_cache import prefix_cache
 
 # Order of stages important
 STAGES = {
     "normalize": [unwrap_main],             # same shape for every pipeline
     "optimize": [n_jobs],                   # intra pipeline optimizations (later: CSE, caching)
     "backend": [xgboost_cuda, pandas],      # intra pipeline backend change (e.g. pandas -> polars)
+    "reuse": [prefix_cache],                # inter pipeline: resume from the state of earlier pipelines
 }
 
 

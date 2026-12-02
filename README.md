@@ -2,62 +2,60 @@
 
 Each `trajectories/<trajectory>/` folder holds one fixed trajectory of ML pipelines. `pipeline_X_y.py` is
 variant `y` of step `X`. The variants of a step are independent of each other, and
-`trajectory.json` lists the steps and the pipelines in each one.
+`trajectory.json` lists the steps and the pipelines in each one. The pipelines read their data from
+`trajectories/<trajectory>/input/`, which is not in git.
 
-Run a whole trajectory from the repository root:
-
-```bash
-uv run scripts/run_trajectory.py spaceship_titanic_students
-uv run scripts/run_trajectory.py house_price_students
-```
-
-The runner runs each pipeline inside its trajectory folder (`trajectories/<trajectory>/`), so the
-pipelines can find `input/` there. It writes the ranking to `<folder>/results/summary.json`. To run
-a single pipeline, run it from its folder (e.g. `cd trajectories/house_price_students && python pipeline_1_1.py`).
-
-Data lives in `trajectories/<trajectory>/input/`. If you already have the CSVs in a legacy
-top-level folder (e.g. `house_price_students/input/`), link them instead of copying the multi-GB
-files:
+## Setup
 
 ```bash
-ln -s ../../house_price_students/input trajectories/house_price_students/input
+uv sync                     # installs the dependencies and the run and accelerate commands
+source .venv/bin/activate   # once per terminal (VS Code does it when .venv is the interpreter)
 ```
 
-## Spaceship Titanic
+Without the venv active, put `uv run` in front, e.g. `uv run run house_price_students`.
 
-Download the data from the [Kaggle competition data page](https://www.kaggle.com/competitions/spaceship-titanic/data): sign in, accept the competition rules, and click **Download All**.
+## Run and accelerate
 
-From the repository root, unzip the downloaded archive into the competition's `input/` folder:
+| Command                                             | What it does                                                                 | Results in `trajectories/<trajectory>/`               |
+|-----------------------------------------------------|------------------------------------------------------------------------------|-------------------------------------------------------|
+| `run <trajectory>`                                  | Runs every pipeline as it is, each in its own Python process (the reference) | `results/summary.json`                                |
+| `accelerate <trajectory>`                           | Runs every pipeline as it is, all in one Python process (the session)        | `ablations/session/<date>_<n>/summary.json`           |
+| `accelerate <trajectory> [rule ...] [--option ...]` | Same, with the acceleration options below                                    | `ablations/session+<options>/<date>_<n>/summary.json` |
+
+`<trajectory>` is `spaceship_titanic_students`, `house_price_students`, `nyc_housing_students`,
+`nyc_taxi_students` or `smoke_test` (three Spaceship Titanic pipelines, for a quick check). Both commands
+work from any folder and end with the ranking of the pipelines by their score.
 
 ```bash
-mkdir -p trajectories/spaceship_titanic_students/input
-unzip ~/Downloads/spaceship-titanic.zip -d trajectories/spaceship_titanic_students/input
+run house_price_students
+accelerate house_price_students unwrap_main prefix_cache
+accelerate spaceship_titanic_students unwrap_main prefix_cache --copy-interval 0.05
+accelerate nyc_taxi_students --cpu-budget 4 --pipeline pipeline_7_1
 ```
 
-Adjust the archive path if needed. The CSV files should sit directly inside `trajectories/spaceship_titanic_students/input/` (`train.csv`, `test.csv`, and `sample_submission.csv`).
+To run one pipeline on its own, use `accelerate <trajectory> --pipeline <pipeline>`, or run it from its
+folder: `cd trajectories/house_price_students && python pipeline_1_1.py`. The NYC trajectories sample
+their data; the `settings.py` in their folders reads the fraction from the environment, e.g.
+`NYC_SAMPLE_FRACTION=0.5 run nyc_housing_students` or `TAXI_SAMPLE_FRACTION=0.5 run nyc_taxi_students`.
 
-## UK house prices
+## Acceleration options
 
-The pipelines read HM Land Registry Price Paid Data as a single file, `price_paid_records.csv`
-(about 2.4 GB, 22.5M sales from 1995 to mid-2017), from the
-[UK Housing Prices Paid](https://www.kaggle.com/datasets/hm-land-registry/uk-housing-prices-paid)
-dataset on Kaggle. From the repository root, download it (a 731 MB zip, no Kaggle login needed)
-and unzip it into the competition's `input/` folder:
+Rules rewrite the code of each pipeline before it runs. They apply in the order of `STAGES` in
+[optimizer/optimizer.py](optimizer/optimizer.py), whatever order you type them in. `accelerate --help`
+lists the options too, and [optimizer/prefix_cache/](optimizer/prefix_cache/__init__.py) explains the prefix cache.
 
-```bash
-curl -L -o uk-housing-prices-paid.zip \
-  https://www.kaggle.com/api/v1/datasets/download/hm-land-registry/uk-housing-prices-paid
-mkdir -p trajectories/house_price_students/input
-unzip uk-housing-prices-paid.zip -d trajectories/house_price_students/input
-rm uk-housing-prices-paid.zip
-```
-
-The file should then sit at `trajectories/house_price_students/input/price_paid_records.csv`. Use this
-Kaggle file, not the gov.uk `pp-complete.csv`: that one has no header row and different columns.
-
-Each pipeline reads the whole file, takes a seeded random sample of 2,000,000 rows (the
-same rows every time), keeps the sales up to the end of 2016, and reports its RMSE on
-log10(price) for the 2016 sales. All pipelines run on CPU only and need about 7 GB of RAM.
+| Option                    | What it does                                                                                                               | Needs                                |
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| `unwrap_main`             | Moves the body of `main()` to the top level of the pipeline                                                                |                                      |
+| `n_jobs`                  | Sets `n_jobs=-1` on scikit-learn models (forests, bagging, k-nearest neighbors), so they use all CPU cores                 | Dropped when `--cpu-budget` is given |
+| `xgboost_cuda`            | Trains XGBoost models on the GPU (`device="cuda"`); scores can move a little                                               | An NVIDIA GPU                        |
+| `pandas`                  | Imports Modin in place of pandas, which splits DataFrames over all CPU cores                                               |                                      |
+| `prefix_cache`            | Skips the statements a pipeline starts with if an earlier pipeline ran the same ones: it resumes from a copy of that state | `unwrap_main`                        |
+| `--cpu-budget N`          | Gives supported model operations N CPU cores ([Runtime CPU budgets](#runtime-cpu-budgets))                                 |                                      |
+| `--partitions N`          | Modin partitions per axis (default: one per CPU core)                                                                      | `pandas`                             |
+| `--copy-interval SECONDS` | The prefix cache copies the state of a pipeline after this much work since its last copy (default 1)                       | `prefix_cache`                       |
+| `--max-copies N`          | Copies the prefix cache keeps (default 16)                                                                                 | `prefix_cache`                       |
+| `--pipeline <pipeline>`   | Runs only this pipeline, e.g. `pipeline_1_1`; repeat it for several                                                        |                                      |
 
 ## Runtime CPU budgets
 

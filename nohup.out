@@ -1,0 +1,26 @@
+Step 1: Calendar and distance features
+Fold 1/5: train=479954, validation=119989; features=14
+Fold 1/5 RMSE: 4.3378958149647975
+Fold 2/5: train=479954, validation=119989; features=14
+Fold 2/5 RMSE: 4.3246849956376
+Fold 3/5: train=479954, validation=119989; features=14
+Fold 3/5 RMSE: 4.556042915305871
+Fold 4/5: train=479955, validation=119988; features=14
+Fold 4/5 RMSE: 4.351599197468614
+Fold 5/5: train=479955, validation=119988; features=14
+Fold 5/5 RMSE: 4.414856588691721
+Final Validation Score: 4.39701590241372
+Fold 1/5: train=479954, validation=119989; features=14
+Fold 1/5 RMSE: 5.518747219435452
+Fold 2/5: train=479954, validation=119989; features=14
+Fold 2/5 RMSE: 5.4135287839323185
+Fold 3/5: train=479954, validation=119989; features=14
+Fold 3/5 RMSE: 5.639709760147257
+Fold 4/5: train=479955, validation=119988; features=14
+Fold 4/5 RMSE: 5.4009481276074105
+Fold 5/5: train=479955, validation=119988; features=14
+Fold 5/5 RMSE: 5.489368127580563
+Final Validation Score: 5.4924604037406
+Fold 1/5: train=479954, validation=119989; features=14
+Fold 1/5 RMSE: 4.296508876667759
+Fold 2/5: train=479954, validation=119989; features=14
